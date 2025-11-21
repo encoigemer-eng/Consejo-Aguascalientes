@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Conceptual - Educación Superior Aguascalientes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .header {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #D91484 0%, #4B2C7F 100%);
+      color: white;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    
+    .header p {
+      opacity: 0.9;
+      font-size: 16px;
+    }
+    
+    .objetivo-container {
+      margin-bottom: 40px;
+    }
+    
+    .mapa-horizontal {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 20px 0;
+    }
+    
+    .nivel-objetivo {
+      min-width: 180px;
+      max-width: 180px;
+    }
+    
+    .caja-objetivo {
+      background: linear-gradient(135deg, #D91484 0%, #4B2C7F 100%);
+      color: white;
+      padding: 20px 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(217, 20, 132, 0.3);
+      position: relative;
+    }
+    
+    .caja-objetivo::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 2px;
+      background: #D91484;
+    }
+    
+    .caja-objetivo .codigo {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+    
+    .caja-objetivo .titulo {
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    
+    .nivel-estrategias {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 200px;
+      max-width: 200px;
+    }
+    
+    .estrategia-grupo {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    
+    .caja-estrategia {
+      background: #00BCD4;
+      color: white;
+      padding: 12px 10px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.3;
+      box-shadow: 0 3px 10px rgba(0, 188, 212, 0.3);
+      min-width: 150px;
+      max-width: 150px;
+      position: relative;
+    }
+    
+    .caja-estrategia::after {
+      content: '';
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 2px;
+      background: #00BCD4;
+    }
+    
+    .caja-estrategia .codigo {
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 5px;
+      display: block;
+    }
+    
+    .acciones-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .caja-accion {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-left: 4px solid #00BCD4;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 10px;
+      line-height: 1.3;
+      min-width: 150px;
+      max-width: 150px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+    }
+    
+    .caja-accion:hover {
+      border-color: #00BCD4;
+      box-shadow: 0 4px 12px rgba(0, 188, 212, 0.2);
+      transform: translateX(3px);
+    }
+    
+    .caja-accion .codigo {
+      font-weight: bold;
+      color: #D91484;
+      display: block;
+      margin-bottom: 3px;
+    }
+    
+    .linea-vertical {
+      position: relative;
+    }
+    
+    .linea-vertical::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e0e0e0;
+    }
+    
+    .stats {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    
+    .stat-item {
+      background: rgba(255,255,255,0.2);
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .objetivo-title {
+      background: linear-gradient(135deg, #D91484 0%, #4B2C7F 100%);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .objetivo-title h2 {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>AGUASCALIENTES - EDUCACIÓN SUPERIOR</h1>
+    <p>Mapa Estratégico de Objetivos, Estrategias y Acciones</p>
+    <div class="stats">
+      <span class="stat-item">3 Objetivos</span>
+      <span class="stat-item">10 Estrategias</span>
+      <span class="stat-item">57 Acciones</span>
+    </div>
+  </div>
+
+  <!-- OBJETIVO 1 -->
+  <div class="objetivo-container">
+    <div class="objetivo-title">
+      <h2>Objetivo 1: FORTALECER LA GOBERNANZA DEL SISTEMA DE EDUCACIÓN SUPERIOR</h2>
+    </div>
+    
+    <div class="mapa-horizontal">
+      <div class="nivel-objetivo">
+        <div class="caja-objetivo">
+          <div class="codigo">Objetivo 1</div>
+          <div class="titulo">FORTALECER LA GOBERNANZA DEL SISTEMA DE EDUCACIÓN SUPERIOR</div>
+        </div>
+      </div>
+      
+      <div class="nivel-estrategias">
+        <!-- Estrategia 1.1 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">1.1</span>
+            Garantizar la asignación de recursos materiales, tecnológicos y presupuestales
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">1.1.1</span>Asegurar el mantenimiento de las instalaciones</div>
+            <div class="caja-accion"><span class="codigo">1.1.2</span>Priorizar la asignación de recursos al equipamiento</div>
+            <div class="caja-accion"><span class="codigo">1.1.3</span>Orientación de mayores recursos a equipos y tecnologías</div>
+            <div class="caja-accion"><span class="codigo">1.1.4</span>Asegurar herramientas innovadoras para gestión</div>
+            <div class="caja-accion"><span class="codigo">1.1.5</span>Crear cuotas de aceptación para estudiantes</div>
+            <div class="caja-accion"><span class="codigo">1.1.6</span>Atender estudiantes con necesidades especiales</div>
+            <div class="caja-accion"><span class="codigo">1.1.7</span>Fortalecer la figura del docente</div>
+            <div class="caja-accion"><span class="codigo">1.1.8</span>Garantizar remuneración competitiva docente</div>
+            <div class="caja-accion"><span class="codigo">1.1.9</span>Fortalecer instituciones de salud mental</div>
+            <div class="caja-accion"><span class="codigo">1.1.10</span>Impulsar desarrollo de infraestructura educativa</div>
+            <div class="caja-accion"><span class="codigo">1.1.11</span>Incorporar TIC para acceso y permanencia</div>
+            <div class="caja-accion"><span class="codigo">1.1.12</span>Garantizar accesibilidad para discapacidad</div>
+          </div>
+        </div>
+        
+        <!-- Estrategia 1.2 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">1.2</span>
+            Establecer políticas, lineamientos y normatividad
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">1.2.1</span>Establecer políticas para uso ético de TIC</div>
+            <div class="caja-accion"><span class="codigo">1.2.2</span>Actualizar normativa para innovación educativa</div>
+            <div class="caja-accion"><span class="codigo">1.2.3</span>Alinear normatividad con legislación nacional</div>
+            <div class="caja-accion"><span class="codigo">1.2.4</span>Promover reglamentos con enfoque de DDHH</div>
+          </div>
+        </div>
+        
+        <!-- Estrategia 1.3 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">1.3</span>
+            Fomentar la mejora continua de los programas educativos
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">1.3.1</span>Evaluar periódicamente los programas educativos</div>
+            <div class="caja-accion"><span class="codigo">1.3.2</span>Impulsar acreditación y certificación</div>
+            <div class="caja-accion"><span class="codigo">1.3.3</span>Fortalecer vinculación con empleadores</div>
+            <div class="caja-accion"><span class="codigo">1.3.4</span>Promover formación y actualización docente</div>
+            <div class="caja-accion"><span class="codigo">1.3.5</span>Diseñar sistemas de seguimiento de egresados</div>
+            <div class="caja-accion"><span class="codigo">1.3.6</span>Incorporar estándares de calidad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJETIVO 2 -->
+  <div class="objetivo-container">
+    <div class="objetivo-title">
+      <h2>Objetivo 2: CONSOLIDAR LA PARTICIPACIÓN DE LOS ACTORES DE LA PENTA-HÉLICE</h2>
+    </div>
+    
+    <div class="mapa-horizontal">
+      <div class="nivel-objetivo">
+        <div class="caja-objetivo">
+          <div class="codigo">Objetivo 2</div>
+          <div class="titulo">CONSOLIDAR LA PARTICIPACIÓN DE LA PENTA-HÉLICE EN CONOCIMIENTO CIENTÍFICO</div>
+        </div>
+      </div>
+      
+      <div class="nivel-estrategias">
+        <!-- Estrategia 2.1 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">2.1</span>
+            Fomentar un espacio común para sinergizar capacidades
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">2.1.1</span>Impulsar redes de colaboración entre actores</div>
+            <div class="caja-accion"><span class="codigo">2.1.2</span>Promover proyectos conjuntos de investigación</div>
+            <div class="caja-accion"><span class="codigo">2.1.3</span>Crear consorcios académicos y científicos</div>
+            <div class="caja-accion"><span class="codigo">2.1.4</span>Establecer mecanismos de movilidad académica</div>
+          </div>
+        </div>
+        
+        <!-- Estrategia 2.2 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">2.2</span>
+            Garantizar vinculación con contexto social y laboral
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">2.2.1</span>Fortalecer programas de estadías y prácticas</div>
+            <div class="caja-accion"><span class="codigo">2.2.2</span>Impulsar observatorios laborales</div>
+            <div class="caja-accion"><span class="codigo">2.2.3</span>Fomentar participación de actores externos</div>
+            <div class="caja-accion"><span class="codigo">2.2.4</span>Diseñar estrategias de transferencia</div>
+          </div>
+        </div>
+        
+        <!-- Estrategia 2.3 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">2.3</span>
+            Incentivar la transferencia tecnológica
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">2.3.1</span>Promover protección de propiedad intelectual</div>
+            <div class="caja-accion"><span class="codigo">2.3.2</span>Fortalecer oficinas de transferencia</div>
+            <div class="caja-accion"><span class="codigo">2.3.3</span>Impulsar incubación de empresas tecnológicas</div>
+            <div class="caja-accion"><span class="codigo">2.3.4</span>Incentivar proyectos de innovación social</div>
+            <div class="caja-accion"><span class="codigo">2.3.5</span>Gestionar financiamientos para investigación</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJETIVO 3 -->
+  <div class="objetivo-container">
+    <div class="objetivo-title">
+      <h2>Objetivo 3: ASEGURAR QUE LA EDUCACIÓN SUPERIOR CUMPLA CON LAS NECESIDADES DEL ENTORNO</h2>
+    </div>
+    
+    <div class="mapa-horizontal">
+      <div class="nivel-objetivo">
+        <div class="caja-objetivo">
+          <div class="codigo">Objetivo 3</div>
+          <div class="titulo">ASEGURAR QUE LA EDUCACIÓN SUPERIOR CUMPLA CON LAS NECESIDADES DEL ENTORNO</div>
+        </div>
+      </div>
+      
+      <div class="nivel-estrategias">
+        <!-- Estrategia 3.1 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">3.1</span>
+            Aplicar metodologías de enseñanza-aprendizaje pertinentes
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">3.1.1</span>Incorporar metodologías activas en el aula</div>
+            <div class="caja-accion"><span class="codigo">3.1.2</span>Integrar tecnologías digitales y recursos abiertos</div>
+            <div class="caja-accion"><span class="codigo">3.1.3</span>Diseñar experiencias de aprendizaje situadas</div>
+            <div class="caja-accion"><span class="codigo">3.1.4</span>Promover trabajo interdisciplinario</div>
+          </div>
+        </div>
+        
+        <!-- Estrategia 3.2 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">3.2</span>
+            Garantizar eficiencia del acompañamiento estudiantil
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">3.2.1</span>Fortalecer programas de tutorías académicas</div>
+            <div class="caja-accion"><span class="codigo">3.2.2</span>Desarrollar sistemas de alerta temprana</div>
+            <div class="caja-accion"><span class="codigo">3.2.3</span>Ofrecer acompañamiento psicoemocional</div>
+            <div class="caja-accion"><span class="codigo">3.2.4</span>Articular apoyos institucionales</div>
+          </div>
+        </div>
+        
+        <!-- Estrategia 3.3 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">3.3</span>
+            Desarrollar habilidades blandas en estudiantes
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">3.3.1</span>Fomentar trabajo en equipo</div>
+            <div class="caja-accion"><span class="codigo">3.3.2</span>Desarrollar habilidades de comunicación</div>
+            <div class="caja-accion"><span class="codigo">3.3.3</span>Promover pensamiento crítico</div>
+            <div class="caja-accion"><span class="codigo">3.3.4</span>Impulsar creatividad e innovación</div>
+            <div class="caja-accion"><span class="codigo">3.3.5</span>Fortalecer visión estratégica y liderazgo</div>
+            <div class="caja-accion"><span class="codigo">3.3.6</span>Otorgar herramientas de gestión emocional</div>
+            <div class="caja-accion"><span class="codigo">3.3.7</span>Fomentar sistema de tutoría integral</div>
+            <div class="caja-accion"><span class="codigo">3.3.8</span>Tener tutoría real e individualizada</div>
+          </div>
+        </div>
+        
+        <!-- Estrategia 3.4 -->
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <span class="codigo">3.4</span>
+            Formar permanentemente docentes situacionales
+          </div>
+          <div class="acciones-container linea-vertical">
+            <div class="caja-accion"><span class="codigo">3.4.1</span>Implementar inteligencias adaptativas</div>
+            <div class="caja-accion"><span class="codigo">3.4.2</span>Capacitar docentes en nuevas competencias</div>
+            <div class="caja-accion"><span class="codigo">3.4.3</span>Preparar docentes para el cambio</div>
+            <div class="caja-accion"><span class="codigo">3.4.4</span>Desarrollar modelos pedagógicos innovadores</div>
+            <div class="caja-accion"><span class="codigo">3.4.5</span>Proporcionar capacitación continua</div>
+            <div class="caja-accion"><span class="codigo">3.4.6</span>Desarrollar habilidades digitales</div>
+            <div class="caja-accion"><span class="codigo">3.4.7</span>Desarrollar habilidades para contextos complejos</div>
+            <div class="caja-accion"><span class="codigo">3.4.8</span>Fortalecer sentido de educar</div>
+            <div class="caja-accion"><span class="codigo">3.4.9</span>Incluir acompañamiento a diversidad</div>
+            <div class="caja-accion"><span class="codigo">3.4.10</span>Habilitar docentes con experiencia práctica</div>
+            <div class="caja-accion"><span class="codigo">3.4.11</span>Actualizar e innovar práctica docente</div>
+            <div class="caja-accion"><span class="codigo">3.4.12</span>Capacitar y certificar profesores</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Estratégico - Educación Básica Aguascalientes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #D91484 0%, #4B2C7F 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .objetivo-section {
+            margin-bottom: 40px;
+        }
+        
+        .objetivo-header {
+            background: linear-gradient(135deg, #D91484 0%, #4B2C7F 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .estrategia-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: nowrap;
+        }
+        
+        .objetivo-box {
+            min-width: 180px;
+            max-width: 180px;
+            min-height: 120px;
+            background: linear-gradient(180deg, #D91484 0%, #9C27B0 50%, #4B2C7F 100%);
+            color: white;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .objetivo-box .numero {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .objetivo-box .texto {
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        
+        .objetivo-placeholder {
+            min-width: 180px;
+            max-width: 180px;
+        }
+        
+        .estrategia-box {
+            min-width: 220px;
+            max-width: 220px;
+            min-height: 120px;
+            background: #00BCD4;
+            color: white;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .estrategia-box .codigo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .estrategia-box .texto {
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: center;
+        }
+        
+        .acciones-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex: 1;
+        }
+        
+        .accion-box {
+            width: 220px;
+            min-height: 100px;
+            background: white;
+            border-radius: 8px;
+            padding: 12px 15px;
+            border-left: 5px solid #00BCD4;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .accion-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .accion-box .codigo {
+            color: #00BCD4;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+        
+        .accion-box .texto {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: #333;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .estrategia-row {
+                flex-wrap: wrap;
+            }
+            .objetivo-placeholder {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>AGUASCALIENTES - EDUCACIÓN BÁSICA</h1>
+        <p class="subtitle">Mapa Estratégico de Objetivos, Estrategias y Acciones</p>
+        <div class="stats">
+            <span class="stat-badge">5 Objetivos</span>
+            <span class="stat-badge">17 Estrategias</span>
+            <span class="stat-badge">113 Acciones</span>
+        </div>
+    </header>
+    
+    <main class="main-container">
+
+        <section class="objetivo-section">
+            <div class="objetivo-header">
+                Objetivo 1: Integrar en la normatividad lineamientos y políticas públicas que se adapten a los centros escolares
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-box">
+                    <div class="numero">Objetivo 1</div>
+                    <div class="texto">Integrar en la normatividad lineamientos y políticas públicas que se adapten a los centros escolares</div>
+                </div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">1.1</div>
+                    <div class="texto">Participar en las convocatorias de revisión y actualización de planes y programas de estudio</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">1.1.1</div>
+                        <div class="texto">Garantizar la atención de necesidades de salud mental en todos los niveles educativos para lograr el bienestar emocional que impacte en el rendimiento académico</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.1.2</div>
+                        <div class="texto">Asegurar la pertinencia de los contenidos de las necesidades locales, regionales y globales</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.1.3</div>
+                        <div class="texto">Asegurar que en el plan y programas de estudio se establezcan lineamientos acordes con las necesidades del contexto</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.1.4</div>
+                        <div class="texto">Involucrar a los docentes en la creación de protocolos de actuación en casos de violencia escolar</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.1.5</div>
+                        <div class="texto">Crear contenidos que favorezcan la integración de los conceptos, habilidades y actitudes</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">1.2</div>
+                    <div class="texto">Fortalecer los servicios de los Centros Educativos</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.1</div>
+                        <div class="texto">Dignificar la figura del docente en la sociedad</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.10</div>
+                        <div class="texto">Consolidar el programa de Inglés en Educación Básica, asegurando la cobertura y carga curricular necesaria</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.11</div>
+                        <div class="texto">Lograr que ningún niño(a) del Estado no tenga clases, asegurando la cobertura de docentes y suplentes</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.12</div>
+                        <div class="texto">Establecer un área de diseño de materiales y estrategias educativas actualizadas y contextualizadas</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.13</div>
+                        <div class="texto">Incluir en los consejos técnicos compartir las buenas prácticas entre los maestros</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.2</div>
+                        <div class="texto">Diseñar un plan de acción para que el personal docente de secundarias técnicas y generales reduzcan el número de centros de trabajo</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.3</div>
+                        <div class="texto">Asegurar el acceso al transporte de niños y adolescentes a parques, museos, centros de investigación, etc.</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.4</div>
+                        <div class="texto">Ingresar en el servicio docente sólo el perfil docente, otras profesiones deberán cursar preparación pedagógica obligatoria al menos durante un ciclo escolar</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.5</div>
+                        <div class="texto">Incluir para ingresar al servicio docente de Educación Básica estudios psicométricos además de dominio de grupo</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.6</div>
+                        <div class="texto">Incorporar al personal, personal de psicología de tiempo completo a todas las Instituciones de Educación Básica del Estado</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.7</div>
+                        <div class="texto">Atender la salud emocional de los docentes de manera obligatoria</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.8</div>
+                        <div class="texto">Incluir en los Centros Educativos atención  psicológica para atención de alumnos con situaciones especiales</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.2.9</div>
+                        <div class="texto">Implementar programas de bienestar emocional para diferentes actores educativos</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">1.3</div>
+                    <div class="texto">Fomentar la vinculación y colaboración con  las dependencias de gobierno</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">1.3.1</div>
+                        <div class="texto">No existen instituciones públicas especializadas en atender problemas de drogadicción en los niños</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.3.2</div>
+                        <div class="texto">No existen políticas o iniciativas para recuperar a niños en la calle durante el horario escolar</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.3.3</div>
+                        <div class="texto">Establecer una comisión ciudadana que incluya figuras educativas para dar seguimiento y evaluación de los programas educativos</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">1.4</div>
+                    <div class="texto">Implementar el programa de formación para Padres de Familia</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">1.4.1</div>
+                        <div class="texto">Promover una cultura de bienestar y la inclusión con las familias, como aliadas y la comunidad como socia estratégica del proceso educativo</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.4.2</div>
+                        <div class="texto">Requisitar un curso a Padres de Familia para matricular a sus hijos en la escuela, sobre derechos humanos y sus repercusiones en la escuela</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.4.3</div>
+                        <div class="texto">Orientar a Padres/hijos sobre el uso responsable y supervisado de los dispositivos</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.4.4</div>
+                        <div class="texto">Sensibilizar a los Padres de Familia o Tutores sobre el uso responsable y ético (tiempo de uso y plataformas) de los dispositivos electrónicos de sus hijos</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.4.5</div>
+                        <div class="texto">Usar tecnologías emergentes para que los padres acompañen responsablemente el proceso educativo desde casa con recursos digitales sencillos</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">1.4.6</div>
+                        <div class="texto">Establecer normativas claras sobre la participación responsable de los Padres de Familia</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section class="objetivo-section">
+            <div class="objetivo-header">
+                Objetivo 2: Fortalecer las Habilidades y Funciones Directivas de los Centros Educativos
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-box">
+                    <div class="numero">Objetivo 2</div>
+                    <div class="texto">Fortalecer las Habilidades y Funciones Directivas de los Centros Educativos</div>
+                </div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">2.1</div>
+                    <div class="texto">Optimizar los recursos, tiempos y apoyos en los Centros Educativos</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.1</div>
+                        <div class="texto">Mejorar la asignación de tareas académicas a los docentes</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.2</div>
+                        <div class="texto">Acotar las funciones que deben cumplir el personal docente y directivo de Educación Básica</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.3</div>
+                        <div class="texto">Delegar responsabilidades de manera justa y equitativa. Gestión Institucional</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.4</div>
+                        <div class="texto">Establecer tiempos específicos en la jornada para el diálogo, colaboración e investigación</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.5</div>
+                        <div class="texto">Garantizar la descarga del trabajo administrativo para priorizar los procesos de enseñanza - aprendizaje</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.5</div>
+                        <div class="texto">Liderar con trato digno, apegado a normas y visión a futuro desde la humanidad</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.6</div>
+                        <div class="texto">Implementar un modelo de Gestión que combine el liderazgo compartido, con un sistema de innovación sostenible y pedagógica, así como el uso humanizado de la tecnología</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.6</div>
+                        <div class="texto">Asumir riesgos y estar dispuestos a implementar soluciones y prácticas innovadoras que den respuesta a las necesidades cambiantes</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.1.7</div>
+                        <div class="texto">Ser gestor de recursos humanos, materiales y emocionales, para promover el aprendizaje directivo</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">2.2</div>
+                    <div class="texto">Fomentar la vinculación interinstitucional entre los diversos niveles educativos</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">2.2.1</div>
+                        <div class="texto">Abrir las puertas a las prácticas profesionales de psicología con alumnos, padres y docentes con el objetivo de desarrollar paz, respeto y corresponsabilidad</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">2.2.2</div>
+                        <div class="texto">Tener un acercamiento con el sector productivo y empresarial y  los directivos a fin de dialogar sobre las necesidades y problemáticas</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section class="objetivo-section">
+            <div class="objetivo-header">
+                Objetivo 3: Actualizar el programa de formación docente y administrativo acorde a las necesidades vigentes
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-box">
+                    <div class="numero">Objetivo 3</div>
+                    <div class="texto">Actualizar el programa de formación docente y administrativo acorde a las necesidades vigentes</div>
+                </div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">3.1</div>
+                    <div class="texto">Diseñar un Plan Estratégico de Capacitación acorde con el Nivel Educativo ( base )</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">3.1.1</div>
+                        <div class="texto">Diseñar un sistema de formación integral docente, en el uso de las tecnologías</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.1.2</div>
+                        <div class="texto">Diseño de proyectos formativos personalizados o adaptados a la realidad de cada colectivo docente</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.1.3</div>
+                        <div class="texto">Establecer cursos y/o diplomados obligatorios para cada función del Sistema Educativo Nacional (puede ser en receso escolar)</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.1.4</div>
+                        <div class="texto">Implementar  la IA a los docentes para planear actividades atractivas para los docentes</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">3.2</div>
+                    <div class="texto">Capacitar a los docentes en el uso de herramientas y metodologías digitales como la IA</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.1</div>
+                        <div class="texto">Capacitar a los docentes en el uso efectivo de tecnologías y herramientas</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.10</div>
+                        <div class="texto">Desarrollar habilidades docentes que fomenten el pensamiento crítico</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.11</div>
+                        <div class="texto">Orientar sobre el buen uso de la tecnología</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.12</div>
+                        <div class="texto">Aprovechar las tecnologías para hacer el aprendizaje mas visual e interactivo</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.13</div>
+                        <div class="texto">Utilizar las tecnologías como un medio no como un fin</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.14</div>
+                        <div class="texto">Impulsar procesos formativos para docentes orientados a la adquisición y fortalecimiento del Inglés</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.2</div>
+                        <div class="texto">Capacitar para acompañar de manera adecuada a las necesidades del cambio en las formas de aprender</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.3</div>
+                        <div class="texto">Capacitar al perfil docente para integrar las herramientas didácticas que permita un mejor acompañamiento</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.4</div>
+                        <div class="texto">Capacitación docente para ampliar las estrategias metodológicas que permitan potenciar la mejor versión del alumno</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.5</div>
+                        <div class="texto">Incluir en el programa de formación de docentes temas de IA, bilingüismo, neurodivergencias, etc.</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.6</div>
+                        <div class="texto">Promover en el docente un desarrollo armónico e integral (preparación física, emocional y académica)</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.7</div>
+                        <div class="texto">Promover cursos por parte del Instituto donde se promueva y desarrolle el equilibrio del docente y/o directivo entre su vida personal y su desarrollo profesional</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.8</div>
+                        <div class="texto">Capacitar al personal docente y administrativo en el uso de las TIC´S en las aulas</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.2.9</div>
+                        <div class="texto">Implementar la capacitación del docente en la aplicación de la IA en educación de forma analítica, crítica y empática</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">3.3</div>
+                    <div class="texto">Mejorar y actualizar las escuelas formadoras de maestros que permitan ejercer con pertinencia el ámbito laboral</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">3.3.1</div>
+                        <div class="texto">Fortalecer el plan de estudios de las escuelas formadoras de docentes</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.3.2</div>
+                        <div class="texto">Incluir desde la formación de docentes y la continua temas sensibles que implican un cambio en paradigmas educativos no revisados</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">3.3.3</div>
+                        <div class="texto">Impulsar que las instituciones formadoras de docentes aseguren el bilingüismo dentro de sus planes y programas de estudio</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section class="objetivo-section">
+            <div class="objetivo-header">
+                Objetivo 4: Garantizar el uso de la infraestructura, equipamiento y la conectividad al servicio del aprendizaje
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-box">
+                    <div class="numero">Objetivo 4</div>
+                    <div class="texto">Garantizar el uso de la infraestructura, equipamiento y la conectividad al servicio del aprendizaje</div>
+                </div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">4.1</div>
+                    <div class="texto">Garantizar el Internet en condiciones apropiadas en todos los planteles de Educación Básica del Estado</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">4.1.1</div>
+                        <div class="texto">Lograr que todas las Instituciones cuenten con Internet, equipos y programas que sean utilizados educativamente para atraer el interés, disminuir deserción y desarrollar vocaciones</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">4.1.2</div>
+                        <div class="texto">Garantizar la infraestructura para el uso de las tecnologías en los planteles de Educación Básica en el Estado</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">4.1.3</div>
+                        <div class="texto">Garantizar la infraestructura y equipamiento necesario en todas las escuelas</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">4.1.4</div>
+                        <div class="texto">Garantizar el uso eficiente de la conectividad y asegurar el equipamiento</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">4.2</div>
+                    <div class="texto">Garantizar los recursos y herramientas tecnológicas apropiadas para el nivel de desarrollo de los alumnos</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">4.2.1</div>
+                        <div class="texto">Integrar y equilibrar el uso de herramientas digitales en contextos pedagógicos</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section class="objetivo-section">
+            <div class="objetivo-header">
+                Objetivo 5: Fortalecer la práctica docente a través del uso de diversas metodologías y modalidades
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-box">
+                    <div class="numero">Objetivo 5</div>
+                    <div class="texto">Fortalecer la práctica docente a través del uso de diversas metodologías y modalidades</div>
+                </div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">5.1</div>
+                    <div class="texto">Diseñar y aplicar proyectos con los alumnos, que les permitan generar soluciones hacia una vida económica sostenible</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.1</div>
+                        <div class="texto">Diseñar y desarrollar proyectos encaminados a conocer y preservar el equilibrio del medio ambiente en su entorno y el mundo</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.10</div>
+                        <div class="texto">Incluir en el desarrollo de los proyectos actividades fuera de la escuela y de manera práctica (ejem:fracciones en una panadería)</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.11</div>
+                        <div class="texto">Involucrar a los alumnos en dar solución a problemas reales (locales y globales) a través de proyectos</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.12</div>
+                        <div class="texto">Propiciar acciones que fortalezcan en los NNA las habilidades, capacidades y aptitudes encaminadas al uso de las tecnologías emergentes</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.13</div>
+                        <div class="texto">Enriquecer al alumno en el desarrollo de habilidades prácticas ante la realidad cambiante</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.14</div>
+                        <div class="texto">Generar proyectos interdisciplinarios que contribuyan a la formación de conciencia, respecto al cuidado del planeta</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.15</div>
+                        <div class="texto">Desarrollar proyectos científicos, tecnológicos y ciudadanos para el desarrollo creativo, la conciencia y empatía con el medio ambiente. (también proyectos artísticos)</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.16</div>
+                        <div class="texto">Implementar proyectos donde se cree la conciencia del cuidado del medio ambiente</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.17</div>
+                        <div class="texto">Promover los proyectos con enfoque humanista y transformador en Educación Básica</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.18</div>
+                        <div class="texto">Priorizar la salud emocional de alumnos y docentes como base fundamental del aprendizaje</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.2</div>
+                        <div class="texto">Fomentar en los alumnos de manera activa, en los proyectos el cuidado de los recursos naturales (agua)</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.3</div>
+                        <div class="texto">Generar ambientes de aprendizaje basados en el respeto y la diversidad</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.4</div>
+                        <div class="texto">Favorecer el uso de modalidades y metodologías activas por parte de los docentes</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.5</div>
+                        <div class="texto">Promover metodologías basadas en proyectos con enfoque social</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.6</div>
+                        <div class="texto">Continuar con el trabajo por proyectos, dando la oportunidad a los alumnos para que ellos propongan y desarrollen su metodología</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.7</div>
+                        <div class="texto">Empatar los contenidos programáticos disciplinares que permitan integrar esfuerzos de la comunidad escolar</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.8</div>
+                        <div class="texto">Permitir a los alumnos explorar, descubrir, experimentar, expresar ideas en un clima de respeto y confianza</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.1.9</div>
+                        <div class="texto">Diseñar experiencias centradas en el estudiante, usar tecnologías como herramienta no como fin</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">5.2</div>
+                    <div class="texto">Impulsar iniciativas pedagógicas innovadoras que impacten de manera directa en los resultados académicos</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">5.2.1</div>
+                        <div class="texto">Implementar talleres de oficios y reciclados</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.2.2</div>
+                        <div class="texto">Trabajar con estudios de caso con temas de vida, salud mental, empatía, etc., para fomentar el análisis desde una visión crítica</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.2.3</div>
+                        <div class="texto">Implementar debates, estudios de casos reales y análisis de noticias</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.2.4</div>
+                        <div class="texto">Fomentar la tolerancia a la frustración, juegos retadores físicos y mentales y la resiliencia en las escuelas desde los primeros años</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.2.5</div>
+                        <div class="texto">Generar productos de consumo para promover la apropiación cultural</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.2.6</div>
+                        <div class="texto">Fomentar las experiencias sostenibles en la escuela, hacerlas participes de proyectos medio ambientales con beneficios económicos</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.2.7</div>
+                        <div class="texto">Adaptar actividades según el ritmo de cada individuo para reforzar su propio conocimiento</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.2.8</div>
+                        <div class="texto">Impulsar el programa de Inglés en Educación Básica asegurando la cobertura y carga curricular necesaria</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">5.3</div>
+                    <div class="texto">Promover proyectos que trasciendan en el ámbito comunitario para formar ciudadanos comprometidos con su entorno</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">5.3.1</div>
+                        <div class="texto">Incluir en Educación Secundaria el Servicio Social Comunitario que permita mejorar su entorno</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.3.2</div>
+                        <div class="texto">identificar proyectos de servicio social en las comunidades (pintar fachadas, contabilidad en abarrotes, etc.,)</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">5.4</div>
+                    <div class="texto">Generar verdaderas comunidades de aprendizaje en los equipos docentes</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">5.4.1</div>
+                        <div class="texto">Utilizar el uso de dispositivos para compartir experiencias exitosas ( grabaciones de clase, observación de otras compañeras,etc)</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.4.2</div>
+                        <div class="texto">Cambiar las estrategias de enseñanza a través de curso-taller que nos permita explorar el medio y de lo que nos llame la atención, desarrollar una investigación igual para los alumnos</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">5.5</div>
+                    <div class="texto">Fortalecer la Autonomía curricular tomando como base el contexto de cada Centro Escolar</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">5.5.1</div>
+                        <div class="texto">Adecuar contenidos disciplinares que permita dirigir los esfuerzos del docente para incluir conceptos, habilidades y actitudes deseables</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.5.2</div>
+                        <div class="texto">Incluir el pensamiento crítico como una disciplina obligatoria</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.5.3</div>
+                        <div class="texto">Incluir como disciplina la administración financiera en la familia, al menos en un grado o ciclo escolar</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.5.4</div>
+                        <div class="texto">Incluir en los contenidos de formación inicial disciplinas de IA, neuroeducación y liderazgo</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.5.5</div>
+                        <div class="texto">Integrar el currículo integrado, pedagogía, tecnología, ética y salud mental</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.5.6</div>
+                        <div class="texto">Elegir con mayor pertinencia los contenidos para que  se puedan desarrollar las capacidades del alumno</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.5.7</div>
+                        <div class="texto">Analizar como los estudiantes con base en la IA han descubierto nuevas formas de aprender</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="estrategia-row">
+
+                <div class="objetivo-placeholder"></div>
+
+                <div class="estrategia-box">
+                    <div class="codigo">5.6</div>
+                    <div class="texto">Fortalecer el desarrollo de habilidades socio-emocionales de la comunidad educativa</div>
+                </div>
+                
+                <div class="acciones-container">
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.1</div>
+                        <div class="texto">Propiciar en los alumnos el constructo de un estilo integral (académico, emocional, físico y de salud), para que fortalezca su proceso de aprendizaje</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.10</div>
+                        <div class="texto">Preparar a las nuevas generaciones en el pensamiento crítico, actuación con empatía para transformar la realidad con un sentido ético y social</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.11</div>
+                        <div class="texto">Desarrollar habilidades en los alumnos de secundaria para el trabajo colaborativo que les permita lograr objetivos de los centros académicos</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.12</div>
+                        <div class="texto">Fomentar el arte y el deporte en la escuela</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.2</div>
+                        <div class="texto">Hacer conciencia en los estudiantes sobre las implicaciones éticas del uso de las tecnologías</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.3</div>
+                        <div class="texto">Desarrollar y practicar la empatía, la solidaridad, la asertividad y la tolerancia, además del diálogo y escucha activa para resolver problemas de manera sana y pacífica</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.4</div>
+                        <div class="texto">Promover el respeto y corresponsabilidad, mediante el fortalecimiento de valores, actitudes y prácticas que favorezcan la convivencia armónica</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.5</div>
+                        <div class="texto">Establecer un modelo que permita detonar una inclusión, que fomente valores y que genere conocimientos sólidos</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.6</div>
+                        <div class="texto">Fomentar en la comunidad educativa, valores como el respeto, la tolerancia y empatía por los demás</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.7</div>
+                        <div class="texto">Garantizar que la aplicación de los recursos sea efectiva, así como los recursos de programas existentes en la formación de valores y la cultura de la paz</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.8</div>
+                        <div class="texto">Impulsar el liderazgo, la libertad de palabra y de pensamiento mediante el respeto y la empatía a partir de dinámica de roles</div>
+                    </div>
+
+                    <div class="accion-box">
+                        <div class="codigo">5.6.9</div>
+                        <div class="texto">Desarrollar el pensamiento crítico en los alumnos de secundaria, para resolver problemas de la vida cotidiana</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+    
+    <footer class="footer">
+        <p>Mapa Estratégico de Educación Básica - Aguascalientes 2025</p>
+    </footer>
+</body>
+</html>

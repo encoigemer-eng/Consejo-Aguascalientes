@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Conceptual - Educación Media Superior Aguascalientes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .header {
+      text-align: center;
+      padding: 25px;
+      background: linear-gradient(135deg, #D91484 0%, #4B2C7F 100%);
+      color: white;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    
+    .header p {
+      opacity: 0.9;
+      font-size: 16px;
+    }
+    
+    .stats {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      background: rgba(255,255,255,0.2);
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 14px;
+    }
+    
+    .objetivo-container {
+      margin-bottom: 50px;
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .objetivo-title {
+      background: linear-gradient(135deg, #D91484 0%, #4B2C7F 100%);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+    }
+    
+    .objetivo-title h2 {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    
+    .mapa-horizontal {
+      display: flex;
+      align-items: flex-start;
+      gap: 25px;
+      overflow-x: auto;
+      padding: 15px 0;
+    }
+    
+    .nivel-objetivo {
+      flex-shrink: 0;
+    }
+    
+    .caja-objetivo {
+      background: linear-gradient(135deg, #D91484 0%, #4B2C7F 100%);
+      color: white;
+      padding: 20px 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(217, 20, 132, 0.3);
+      width: 180px;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .caja-objetivo .codigo {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+    
+    .caja-objetivo .titulo {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    
+    .nivel-estrategias {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .estrategia-grupo {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    
+    .caja-estrategia {
+      background: #00BCD4;
+      color: white;
+      padding: 15px 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.3;
+      box-shadow: 0 3px 10px rgba(0, 188, 212, 0.3);
+      width: 200px;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .caja-estrategia .codigo {
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    
+    .acciones-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-content: flex-start;
+    }
+    
+    .caja-accion {
+      background: white;
+      border: 2px solid #e8e8e8;
+      border-left: 5px solid #00BCD4;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 10px;
+      line-height: 1.35;
+      width: 220px;
+      min-height: 80px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      transition: all 0.2s ease;
+    }
+    
+    .caja-accion:hover {
+      border-color: #00BCD4;
+      box-shadow: 0 4px 12px rgba(0, 188, 212, 0.25);
+      transform: translateY(-2px);
+    }
+    
+    .caja-accion .codigo {
+      font-weight: bold;
+      color: #D91484;
+      font-size: 11px;
+      margin-bottom: 5px;
+      display: block;
+    }
+    
+    .caja-accion .texto {
+      color: #333;
+    }
+    
+    .sin-acciones {
+      background: #f9f9f9;
+      border: 2px dashed #ccc;
+      padding: 15px;
+      border-radius: 6px;
+      color: #999;
+      font-style: italic;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>AGUASCALIENTES - EDUCACIÓN MEDIA SUPERIOR</h1>
+    <p>Mapa Estratégico de Objetivos, Estrategias y Acciones</p>
+    <div class="stats">
+      <span class="stat-item">5 Objetivos</span>
+      <span class="stat-item">15 Estrategias</span>
+      <span class="stat-item">154 Acciones</span>
+    </div>
+  </div>
+
+  <div class="objetivo-container">
+    <div class="objetivo-title">
+      <h2>Objetivo 1: Garantizar la gobernanza del Sistema de EMS</h2>
+    </div>
+    
+    <div class="mapa-horizontal">
+      <div class="nivel-objetivo">
+        <div class="caja-objetivo">
+          <div class="codigo">Objetivo 1</div>
+          <div class="titulo">Garantizar la gobernanza del Sistema de EMS</div>
+        </div>
+      </div>
+      
+      <div class="nivel-estrategias">
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">1.1</div>
+            <div>Armonizar la Ley de EMS en todos los subsistemas</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">1.1.1</span>
+              <span class="texto">Armonización de todos los Sub sistemas con la Ley de Educación para perfiles de la estructura ocupacional de C.E.</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.1.2</span>
+              <span class="texto">Armonizar los programas Federales y Estatales con Escuelas Públicas y Privadas</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.1.3</span>
+              <span class="texto">Fortalecer lineamientos y políticas y la normatividad para la operación de la Educación Media Superior</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.1.4</span>
+              <span class="texto">Definir perfiles directivos y docentes asignados por concursos TRANSPARENTES de oposición</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.1.5</span>
+              <span class="texto">Establecer reglamentos que permitan a los alumnos enfrentar las consecuencias de sus actos</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">1.2</div>
+            <div>Garantizar la cobertura educativa en la EMS con equidad, igualdad e inclusión</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">1.2.1</span>
+              <span class="texto">Garantizar la asignación de recursos materiales, humanos y tecnológicos para la actualización y fortalecimiento de la infraestructura</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.2</span>
+              <span class="texto">Garantizar la infraestructura para la implementación de los programas. ( Tecnología y componente profesional)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.3</span>
+              <span class="texto">Llevar a la escuela a un nivel digital donde los docentes puedan impartir las clases</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.4</span>
+              <span class="texto">Dotar de herramientas como internet para poder implementar estrategias y desarrollar competencias digitales</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.5</span>
+              <span class="texto">Fortalecer los laboratorios con la infraestructura mínima necesaria para poder apoyar al alumno en el desarrollo de las competencias digitales, "contar con los recursos necesarios"</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.6</span>
+              <span class="texto">Estandarizar la infraestructura de los bachilleratos, (laboratorios, espacios recreativos, bibliotecas y equipamiento en general)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.7</span>
+              <span class="texto">Aumentar inversión educativa más allá de servicios básicos en instituciones públicas de forma progresiva</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.8</span>
+              <span class="texto">Destinar presupuestos para implementar talleres de prácticas con equipos y sistemas de nuevas tecnologías</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.9</span>
+              <span class="texto">Incrementar la cantidad de recursos financieros para infraestructura básica</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.10</span>
+              <span class="texto">Homologar las condiciones salariales y presupuestales de los diferentes subsistemas de EMS (con salarios competitivos)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">1.2.11</span>
+              <span class="texto">Adecuar la estructura organizacional de los planteles a las necesidades vigentes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objetivo-container">
+    <div class="objetivo-title">
+      <h2>Objetivo 2: Garantizar la vinculación del Sistema de EMS con los diferentes sectores</h2>
+    </div>
+    
+    <div class="mapa-horizontal">
+      <div class="nivel-objetivo">
+        <div class="caja-objetivo">
+          <div class="codigo">Objetivo 2</div>
+          <div class="titulo">Garantizar la vinculación del Sistema de EMS con los diferentes sectores</div>
+        </div>
+      </div>
+      
+      <div class="nivel-estrategias">
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">2.1</div>
+            <div>Impulsar la movilidad académica de los diferentes Subsistemas</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">2.1.1</span>
+              <span class="texto">Involucrar el Sector Empresarial con becas para motivar al alumno</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">2.2</div>
+            <div>Promover la vinculación con las Instituciones de Educación Básica y Superior</div>
+          </div>
+          <div class="acciones-container">
+            <div class="sin-acciones">Sin acciones definidas</div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">2.3</div>
+            <div>Fomentar la vinculación con el sector productivo para facilitar la inserción laboral</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">2.3.1</span>
+              <span class="texto">Fomentar la Educación Dual</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">2.3.2</span>
+              <span class="texto">Llevar al estudiante a campo empresarial para que tenga una visión de lo que es la realidad de la vida</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objetivo-container">
+    <div class="objetivo-title">
+      <h2>Objetivo 3: Fortalecer la gestión escolar considerando los 8 ámbitos de gestión</h2>
+    </div>
+    
+    <div class="mapa-horizontal">
+      <div class="nivel-objetivo">
+        <div class="caja-objetivo">
+          <div class="codigo">Objetivo 3</div>
+          <div class="titulo">Fortalecer la gestión escolar considerando los 8 ámbitos de gestión</div>
+        </div>
+      </div>
+      
+      <div class="nivel-estrategias">
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">3.1</div>
+            <div>Crear un Sistema de evaluación para la mejora continua del Sistema de EMS</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">3.1.1</span>
+              <span class="texto">Crear un Sistema de evaluación para la EMS</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.1.2</span>
+              <span class="texto">Realizar una correcta evaluación de la calidad educativa con parámetros de medición y certificación que permita la mejora continua de cada uno de los niveles de la responsabilidad institucional</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.1.3</span>
+              <span class="texto">Implementar un sistema que incorpore la evaluación cualitativa de las habilidades de los estudiantes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.1.4</span>
+              <span class="texto">Evaluar el aspecto psicoemocional de los estudiantes desde el ingreso hasta el egreso</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.1.5</span>
+              <span class="texto">Mejorar la eficiencia terminal de EMS</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.1.6</span>
+              <span class="texto">Crear un Sistema Estatal de investigación a nivel medio superior con la realidad de Aguascalientes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.1.7</span>
+              <span class="texto">Generar procesos de Evaluación al egreso de cada nivel que permita garantizar que el alumno haya logrado el perfil de egreso establecido</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.1.8</span>
+              <span class="texto">Implementar un Sistema de evaluación al final de cada nivel educativo y programas de nivelación para quienes no logren el nivel</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">3.2</div>
+            <div>Atender permanentemente las barreras de aprendizaje en la comunidad estudiantil para la mejora continua</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">3.2.1</span>
+              <span class="texto">Fortalecer a los docentes en la detección de problemas socio emocionales para la atención temprana</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.2</span>
+              <span class="texto">Rescatar la conciencia ética docente para incrementar el número de maestros preocupados por formar mejores estudiantes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.3</span>
+              <span class="texto">Proponer programas de vinculación con instituciones de apoyo emocional (ansiedad, depresión, etc.)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.3</span>
+              <span class="texto">Desarrollar habilidades de tecnología y evaluación de procesos, más docentes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.4</span>
+              <span class="texto">Desarrollar mecanismos de apoyo socio emocional por medio de programas institucionales</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.5</span>
+              <span class="texto">Crear la infraestructura para canalización y atención de problemas socioemocionales</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.6</span>
+              <span class="texto">Implementar proyectos que fortalezcan el sentido de pertenencia de los alumnos</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.7</span>
+              <span class="texto">Crear ambientes de confianza entre docentes y alumnos</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.8</span>
+              <span class="texto">Fomentar el autoconocimiento a través de talleres sobre emociones, fortalezas y debilidades de los estudiantes de EMS</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.9</span>
+              <span class="texto">Elevar la confianza de los alumnos ayudándolos a vencer sus miedos al ser escuchados</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.10</span>
+              <span class="texto">Provocar el trabajo multidisciplinario entre las áreas pertinentes de la actividad física, social, emocional, espiritual del alumno, ya que de esta parte del logro de la salud mental podría lograrse todo</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.2.11</span>
+              <span class="texto">Implementar programas de tutoría para la capacitación de protocolos de violencia</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">3.3</div>
+            <div>Asegurar la orientación vocacional a través de todo el proceso educativo</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">3.3.1</span>
+              <span class="texto">Implementar un programa de orientación y tutoría vocacional, que garantice el éxito en los proyectos de vida de los estudiantes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.2</span>
+              <span class="texto">Mejorar la orientación vocacional y elegir carreras que garanticen la inclusión en el mundo laboral</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.3</span>
+              <span class="texto">Informar pertinentemente a la población estudiantil sobre los perfiles esperados de egreso en cada bachillerato</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.4</span>
+              <span class="texto">Política pública sobre la orientación vocacional desde la Educación Básica</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.5</span>
+              <span class="texto">Desarrollar desde la Educación Básica el Plan de Vida y de Carrera</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.6</span>
+              <span class="texto">Fortalecer a los docentes de Educación Básica en la Orientación vocacional y en la formación del plan de vida y carrera</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.7</span>
+              <span class="texto">Fortalecer un programa de orientación vocacional desde la Educación Secundaria</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.8</span>
+              <span class="texto">Implementar programas de orientación vocación al desde la secundaria</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.9</span>
+              <span class="texto">Retomar programas de orientación (MOVO) e identificar otros</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.10</span>
+              <span class="texto">Programas de Orientación Vocacional desde el preescolar hasta la Educación Superior</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.11</span>
+              <span class="texto">Contar con el diagnóstico por parte de un profesional en cada uno de los niveles y que sea un proceso guiado y pueda verse reflejado en la orientación vocacional, con el seguimiento guiado y así obtener el éxito académico, profesional y laboral</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.12</span>
+              <span class="texto">Analizar a nivel interinstitucional los perfiles de ingreso y egreso (nivel secundaria, bachillerato y superior)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.13</span>
+              <span class="texto">Promover carreras innovadoras vs carreras tradicionales</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.14</span>
+              <span class="texto">Crear la figura de padrino escolar para cada alumno, ya sea por docentes, empresarios o comunidad educativa, para la superación personal</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.15</span>
+              <span class="texto">Construir un proyecto de vida</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.16</span>
+              <span class="texto">Identificar habilidades y destrezas, actitudes y aptitudes, del estudiante para que a partir de ello se enfoque en su proyecto de vida</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.17</span>
+              <span class="texto">Implementar un programa de acompañamiento para el perfil educativo</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.18</span>
+              <span class="texto">Desarrollar habilidades socio emocionales (autoconocimiento, autoestima, etc.)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.19</span>
+              <span class="texto">Detectar y reorientar las aspiraciones de los estudiantes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.20</span>
+              <span class="texto">Resolver de manera personalizada las áreas de oportunidad de los estudiantes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.21</span>
+              <span class="texto">Implementar programas de tutoría y de orientación vocacional con alumnos que ingresen a EMS para que formulen  su plan de vida</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.3.22</span>
+              <span class="texto">Fortalecer el área de tutorías y de orientación en planteles de EMS para una mayor orientación de la oferta académica acorde a las habilidades y competencias desarrolladas</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">3.4</div>
+            <div>Fomentar el  trabajo colegiado para la toma de decisiones</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">3.4.1</span>
+              <span class="texto">Implementar los consejos técnicos para la toma de decisiones</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.4.2</span>
+              <span class="texto">Fortalecer los consejos escolares en la Educación Media Superior</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.4.3</span>
+              <span class="texto">Implementar consejos técnicos en la EMS</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.4.4</span>
+              <span class="texto">Participar en consejos y academias estatales y nacionales</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.4.5</span>
+              <span class="texto">Establecer consejos directivos conformados por padres de familia, docentes y directivos para facilitar la toma de decisiones</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.4.6</span>
+              <span class="texto">liderazgo democrático donde todos toman decisiones</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">3.4.7</span>
+              <span class="texto">Implementar una coordinación de supervisión conformado por los diferentes subsistemas para unificar los conocimientos, habilidades y actitudes contextualizados al Estado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objetivo-container">
+    <div class="objetivo-title">
+      <h2>Objetivo 4: Adecuar el proceso de enseñanza aprendizaje en el Sistema de EMS ASEGURAR QUE LA EDUCACIÓN SUPERIOR DE LA ENTIDAD CUMPLA CON LAS NECESIDADES DEL ENTORNO</h2>
+    </div>
+    
+    <div class="mapa-horizontal">
+      <div class="nivel-objetivo">
+        <div class="caja-objetivo">
+          <div class="codigo">Objetivo 4</div>
+          <div class="titulo">Adecuar el proceso de enseñanza aprendizaje en el Sistema de EMS ASEGURAR QUE LA EDUCACIÓN SUPERIOR DE LA ENTIDAD CUMPLA CON LAS NECESIDADES DEL ENTORNO</div>
+        </div>
+      </div>
+      
+      <div class="nivel-estrategias">
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">4.1</div>
+            <div>Asegurar las competencias que establece el programa de estudios</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">4.1.1</span>
+              <span class="texto">Asegurar la comunicación en un segundo Idioma B2</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.2</span>
+              <span class="texto">Fortalecer e implementar el uso de lenguas extranjeras (inglés)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.3</span>
+              <span class="texto">Garantizar el aprendizaje de una segunda lengua (preferencia al inglés)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.4</span>
+              <span class="texto">Construir una política pública de un segundo idioma de manera oficial</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.5</span>
+              <span class="texto">Fortalecer el aprendizaje de las tecnologías de la información e inteligencia artificial en todas las áreas de conocimiento</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.6</span>
+              <span class="texto">Fortalecer la lectura y razonamiento acordes con el uso de la nueva tecnología</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.7</span>
+              <span class="texto">Fortalecer los programas de lectura y redacción</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.8</span>
+              <span class="texto">Fortalecer las habilidades digitales en todos los programas de estudio de Educación Superior</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.9</span>
+              <span class="texto">Fortalecer el estudio de las Humanidades, filosofía, en toda la comunidad académica</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.10</span>
+              <span class="texto">Implementar la metodología de aula invertida</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.1.11</span>
+              <span class="texto">Fomentar proyectos que ayuden a potencializar las habilidades y desarrollar capacidades de los estudiantes en la parte de la investigación y el uso de las herramientas digitales</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">4.2</div>
+            <div>Consolidar las habilidades blandas de la comunidad estudiantil a través de diferentes metodologías</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">4.2.1</span>
+              <span class="texto">Fortalecer el desarrollo de habilidades blandas en la comunidad estudiantil a través de talleres pertinentes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.2</span>
+              <span class="texto">Crear ambientes que fomenten la experimentación, diversidad de opiniones y la retroalimentación</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.3</span>
+              <span class="texto">Implementar dinámicas en el aula que permitan practicar valores como la paciencia, la tolerancia y la empatía</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.4</span>
+              <span class="texto">Implementar los honores a la bandera, el himno nacional y el himno de Aguascalientes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.5</span>
+              <span class="texto">Implementar programas para fomentar el pensamiento crítico en los alumnos</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.6</span>
+              <span class="texto">Fomentar metodologías como el ABP, estudio de casos, de las problemáticas de su entorno</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.7</span>
+              <span class="texto">Promover arduamente el pensamiento crítico, en vías de cuestionar conocimiento y método de construirlas con certeza</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.8</span>
+              <span class="texto">Fortalecer el pensamiento crítico y analítico del entorno y realidad social de la comunidad educativa</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.9</span>
+              <span class="texto">Trabajar el fortalecer los valores en los estudiantes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.10</span>
+              <span class="texto">Fomentar trabajo en equipo y ser empáticos para lograr el desarrollo de los alumnos, en las diferentes áreas involucradas</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.11</span>
+              <span class="texto">Fortalecer la habilidad para la resolución de problemas desde la Educación Básica, antes de enseñar a utilizar la IA</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.12</span>
+              <span class="texto">Implementar planes y programas de seguimiento entre los niveles educativos</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.2.13</span>
+              <span class="texto">Asegurar el bilingüismo de educación media superior al egreso</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">4.3</div>
+            <div>Capacitar permanentemente a la planta docente, personal administrativo y directivo, para la mejora continua</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">4.3.1</span>
+              <span class="texto">Mejorar la calidad a través de la capacitación continua del docente y de los directivos</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.2</span>
+              <span class="texto">Generar y formar docentes con apertura y empatía, ética profesional</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.3</span>
+              <span class="texto">Formación y capacitación docente</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.4</span>
+              <span class="texto">Fortalecer las competencias digitales en la plantilla docente</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.5</span>
+              <span class="texto">Incentivar a la capacitación docente para la detección y atención en la educación socio emocional, tecnológica y de pedagogía</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.6</span>
+              <span class="texto">Utilizar la tecnología para eficientizar y reducir la carga administrativa de los docentes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.7</span>
+              <span class="texto">Implementación de herramientas tecnológicas en la enseñanza docente</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.8</span>
+              <span class="texto">Adoptar las herramientas tecnológicas en la práctica docente</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.9</span>
+              <span class="texto">Herramientas que ayuden a  los estudiantes a desarrollar sus habilidades y capacidades</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.10</span>
+              <span class="texto">Capacitación docente en el área humana que pueda promover y ayudar a desarrollar la resiliencia</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.11</span>
+              <span class="texto">Capacitar en habilidades en tecnologías y técnicas docentes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.12</span>
+              <span class="texto">Capacitar continuamente a los docentes sobre el uso de herramientas digitales y estrategias pedagógicas</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.13</span>
+              <span class="texto">Reestructurar la pedagogía con fines autodidactas y la utilización de las tecnologías</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.14</span>
+              <span class="texto">Involucrar al personal administrativo en el proceso del aprendizaje</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.15</span>
+              <span class="texto">Profesionalización docente en todos los niveles educativos</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.16</span>
+              <span class="texto">Impulsar el intercambio docente</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.17</span>
+              <span class="texto">Crear un fondo de apoyo para viajes de prácticas donde aterricen sus conocimientos</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.18</span>
+              <span class="texto">Utilizar criterios científicos para la edad y aplicación del teléfono celular y la tecnología</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.19</span>
+              <span class="texto">Aprender a contextualizar el uso de las tecnologías en la comunidad como docentes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.20</span>
+              <span class="texto">Implementación desde Educación Básica las TIC´s</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.21</span>
+              <span class="texto">Aprovechar los recursos y certificaciones que se ofrecen de manera gratuita en línea</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.22</span>
+              <span class="texto">Programa de capacitación para la certificación docente</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.23</span>
+              <span class="texto">Certificar a los docentes en competencias didácticas para la enseñanza aprendizaje</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.24</span>
+              <span class="texto">Diversificar la practica docente de forma atractiva para los alumnos de la Educación Media Superior</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.25</span>
+              <span class="texto">Fortalecer las competencias pedagógicas en los docentes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.26</span>
+              <span class="texto">Desarrollar en la planta docente el aprender a motivar a los alumnos, para que tengan interés por aprender</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.27</span>
+              <span class="texto">Formar a los profesores en cómo tratar a las nuevas generaciones</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.28</span>
+              <span class="texto">Actualización o capacitación del personal docente y administrativo sobre la normativa actual de una buena convivencia</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.29</span>
+              <span class="texto">Diseñar programas de acompañamiento para los directores y líderes educativos que fortalezcan sus habilidades pedagógicas y administrativas</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.30</span>
+              <span class="texto">Asegurar que realmente se lleve a cabo las funciones de liderazgo, tanto de directivos como de docentes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.31</span>
+              <span class="texto">Fomentar el crecimiento horizontal y vertical en la comunidad docente y administrativa</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.32</span>
+              <span class="texto">Capacitar y actualizar a los directores y al personal administrativo, sobre liderazgo y gestión</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.33</span>
+              <span class="texto">Capacitar al docente y directivo con flexibilidad y capacidad de respeto, fomentar la innovación y la creatividad para la colaboración entre docentes y estudiantes, así como el involucramiento de la comunidad, sin olvidar el respeto y la empatía</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.34</span>
+              <span class="texto">Fomentar el liderazgo directivo y docente abierto al cambio</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.35</span>
+              <span class="texto">Implementar un sistema de acompañamiento del personal directivo</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.36</span>
+              <span class="texto">Fomentar lideres con conocimiento ti y congruencia con la normativa</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.37</span>
+              <span class="texto">Asegurar la profesionalización de docentes y puestos directivos</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.3.38</span>
+              <span class="texto">Poner directores con experiencia adulta y subdirectores jóvenes que dominen la tecnología</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">4.4</div>
+            <div>Formar integralmente a los estudiantes para la vida</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">4.4.1</span>
+              <span class="texto">Reforzar y tal vez hacer obligatorio el deporte para la disminución de la obesidad y enfermedades relacionadas</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">4.4.2</span>
+              <span class="texto">Unificar las normas para la convivencia escolar en la EMS (reglamentos)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objetivo-container">
+    <div class="objetivo-title">
+      <h2>Objetivo 5: Fomentar la conciencia social de la comunidad educativa</h2>
+    </div>
+    
+    <div class="mapa-horizontal">
+      <div class="nivel-objetivo">
+        <div class="caja-objetivo">
+          <div class="codigo">Objetivo 5</div>
+          <div class="titulo">Fomentar la conciencia social de la comunidad educativa</div>
+        </div>
+      </div>
+      
+      <div class="nivel-estrategias">
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">5.1</div>
+            <div>Implementar proyectos de integración activa de Padres de Familia</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">5.1.1</span>
+              <span class="texto">Intervención de Padres de Familia (ACOMPAÑAMIENTO)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.1.2</span>
+              <span class="texto">Crear una comunidad educativa: padres de familia, docentes, estudiantes</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.1.3</span>
+              <span class="texto">Implementar sesiones de acompañamiento: tutores, padres y especialistas (para evitar suicidios y embarazos tempranos)</span>
+            </div>
+          </div>
+        </div>
+        <div class="estrategia-grupo">
+          <div class="caja-estrategia">
+            <div class="codigo">5.2</div>
+            <div>Fortalecer los programas de responsabilidad social (aula, escuela, comunidad)</div>
+          </div>
+          <div class="acciones-container">
+            <div class="caja-accion">
+              <span class="codigo">5.2.1</span>
+              <span class="texto">Fortalecer el programa escuela-aula-comunidad</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.2</span>
+              <span class="texto">Reforzar los vínculos de la escuela y la comunidad con proyectos fuera de la escuela</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.3</span>
+              <span class="texto">Implementar estrategias de construcción de un nuevo modelo social en su entorno</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.4</span>
+              <span class="texto">Programas que vinculen la escuela con la sociedad del medio ambiente</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.5</span>
+              <span class="texto">Fomentar la contemplación de la naturaleza y el entorno y establecer un programa de participación en la comunidad</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.6</span>
+              <span class="texto">Incluir en todos los subsistemas una asignatura especializada en desarrollar un  proyecto comunitario (en TBC ya existe)</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.7</span>
+              <span class="texto">Establecer la obligatoriedad de realizar proyectos académicos, comunitarios y de innovación en los módulos de EMS. Buscando que le genere a los alumnos conocimientos y habilidades de crecimiento</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.8</span>
+              <span class="texto">Vincular los conocimientos con la realidad de los estudiantes y su contexto social y cultural</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.9</span>
+              <span class="texto">Implementar programas que equilibren el aprendizaje del aula con el aprendizaje vivido con la reivindicación de las actividades físicas y creativas</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.10</span>
+              <span class="texto">Fortalecer a toda la comunidad escolar, alumno por alumno en el desarrollo de sus proyectos propios de vida, apoyados y desarrollados desde su entorno familiar</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.11</span>
+              <span class="texto">Implementar proyectos de huertos urbanos y sistemas de manejo ambiental</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.12</span>
+              <span class="texto">Implementar actividades que permitan al alumno conocer las necesidades sociales, ambientales y culturales de su contexto</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.13</span>
+              <span class="texto">Establecer como programa general la participación de cada estudiante en tareas comunitarias</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.14</span>
+              <span class="texto">Implementar proyectos de concientización incluyente de toda la comunidad educativa</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.15</span>
+              <span class="texto">Vincular a los organismos públicos en la creación de programas institucionales de conciencia cívica y ambiental</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.16</span>
+              <span class="texto">Implementar estrategias de fortalecimiento de identidad cultural</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.17</span>
+              <span class="texto">Concientizar a los alumnos sobre lo que pueden aportar a la sociedad desde los talentos que poseen</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.18</span>
+              <span class="texto">Realizar proyectos de trabajo comunitario en las diferentes áreas sociales que fortalezca el reforzamiento de los valores y el compromiso social</span>
+            </div>
+            <div class="caja-accion">
+              <span class="codigo">5.2.19</span>
+              <span class="texto">Establecer organismos dentro de la escuela que fomenten la cultura de la paz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
